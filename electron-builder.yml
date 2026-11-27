@@ -1,0 +1,50 @@
+appId: com.im.harnex
+productName: Im Harnex
+copyright: Copyright © 2026 Im Harnex
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+  - "!node_modules/@anthropic-ai/claude-agent-sdk-linux-*/**"
+  - "!node_modules/@anthropic-ai/claude-agent-sdk-darwin-*/**"
+  - "!node_modules/@anthropic-ai/claude-agent-sdk-win32-arm64/**"
+  - "!node_modules/@anthropic-ai/claude-agent-sdk-win32-x64/**"
+
+extraResources:
+  - from: node_modules/@anthropic-ai/claude-agent-sdk-win32-x64/claude.exe
+    to: claude/claude.exe
+  - from: build/icon.ico
+    to: icon.ico
+
+asar: true
+compression: maximum
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  executableName: Im Harnex
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: true
+  perMachine: false
+  allowElevation: true
+  runAfterFinish: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Im Harnex
+  uninstallDisplayName: Im Harnex
+  deleteAppDataOnUninstall: false
+  artifactName: Im-Harnex-Setup-${version}.${ext}
+  installerLanguages:
+    - fr_FR
+    - en_US
+  language: "1036"
